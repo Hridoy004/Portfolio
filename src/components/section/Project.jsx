@@ -1,13 +1,18 @@
-import { useEffect, useRef, useState } from "react";
-import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import device from "../../assets/img/device.png";
-import emotion from "../../assets/img/emotion.png";
-import foodies from "../../assets/img/foodies.png";
+import { useEffect } from "react";
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaExternalLinkAlt,
+  FaGithub,
+} from "react-icons/fa";
+import device from "../../assets/img/optimized/device.jpg";
+import emotion from "../../assets/img/optimized/emotion.jpg";
+import foodies from "../../assets/img/optimized/foodies.jpg";
 import landing from "../../assets/img/landing.png";
-import syno from "../../assets/img/syno.png";
+import syno from "../../assets/img/optimized/syno.jpg";
 import tasker from "../../assets/img/tasker.png";
-import tasknest from "../../assets/img/tasknest.png";
-import techmart from "../../assets/img/techmart.png";
+import tasknest from "../../assets/img/optimized/tasknest.jpg";
+import techmart from "../../assets/img/optimized/techmart.jpg";
 import tic from "../../assets/img/tic-tac-toe.png";
 
 const projects = [
@@ -31,12 +36,8 @@ const projects = [
     ],
     repositories: [
       {
-        label: "Frontend repository",
+        label: "Client repository",
         url: "https://github.com/Hridoy004/synoflow-web",
-      },
-      {
-        label: "Backend repository",
-        url: "https://github.com/Hridoy004/synoflow-api",
       },
     ],
     live: "https://synoflow-web-beta.vercel.app/",
@@ -68,12 +69,8 @@ const projects = [
     ],
     repositories: [
       {
-        label: "Frontend repository",
+        label: "Client repository",
         url: "https://github.com/Hridoy004/TaskNest-Frontend",
-      },
-      {
-        label: "Backend repository",
-        url: "https://github.com/Hridoy004/TaskNest-Backend",
       },
     ],
     live: "https://tasknest-frontend-beta.vercel.app",
@@ -222,44 +219,6 @@ const projects = [
 ];
 
 export default function Project() {
-  const [selectedProject, setSelectedProject] = useState(null);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    if (!selectedProject) return undefined;
-
-    const previousFocus = document.activeElement;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.querySelector(".dialog-close")?.focus();
-
-    const handleDialogKeys = (event) => {
-      if (event.key === "Escape") {
-        setSelectedProject(null);
-      } else if (event.key === "Tab") {
-        const focusable = dialogRef.current?.querySelectorAll(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
-        if (!focusable?.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleDialogKeys);
-    return () => {
-      document.removeEventListener("keydown", handleDialogKeys);
-      document.body.style.overflow = "";
-      previousFocus?.focus();
-    };
-  }, [selectedProject]);
-
   return (
     <section id="projects" className="section">
       <div className="page-shell">
@@ -276,10 +235,9 @@ export default function Project() {
         <div className="project-grid">
           {projects.map((project, index) => (
             <article className="project-card" key={project.id}>
-              <button
+              <a
                 className="project-image-button"
-                type="button"
-                onClick={() => setSelectedProject(project)}
+                href={`/?project=${project.id}`}
                 aria-label={`View details for ${project.title}`}
               >
                 <img
@@ -292,7 +250,7 @@ export default function Project() {
                 <span className="project-image-link">
                   View project <FaArrowRight />
                 </span>
-              </button>
+              </a>
               <div className="project-content">
                 <p className="project-category">{project.category}</p>
                 <h3>{project.title}</h3>
@@ -302,126 +260,146 @@ export default function Project() {
                     <span key={item}>{item}</span>
                   ))}
                 </div>
-                <button
+                <a
                   className="project-details-link"
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
+                  href={`/?project=${project.id}`}
                 >
                   View details <FaArrowRight aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </article>
           ))}
         </div>
       </div>
+    </section>
+  );
+}
 
-      {selectedProject && (
-        <div
-          className="project-dialog-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null);
-          }}
-        >
-          <section
-            className="project-dialog"
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-dialog-title"
-          >
-            <button
-              className="dialog-close"
-              type="button"
-              aria-label="Close project details"
-              onClick={() => setSelectedProject(null)}
-            >
-              ×
-            </button>
+export function ProjectDetails({ projectId }) {
+  const project = projects.find(({ id }) => id === projectId);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const previousDescription = description?.getAttribute("content");
+
+    document.title = project
+      ? `${project.title} | Shahjahan Hridoy`
+      : "Project not found | Shahjahan Hridoy";
+    if (project && description) {
+      description.setAttribute("content", project.description);
+    }
+
+    return () => {
+      document.title = previousTitle;
+      if (description && previousDescription !== null && previousDescription !== undefined) {
+        description.setAttribute("content", previousDescription);
+      }
+    };
+  }, [project]);
+
+  if (!project) {
+    return (
+      <section className="project-detail-section section">
+        <div className="page-shell project-not-found">
+          <p className="eyebrow">Project not found</p>
+          <h1 className="section-title">That project isn&apos;t here.</h1>
+          <a className="button button-primary" href="/#projects">
+            <FaArrowLeft aria-hidden="true" /> Back to all projects
+          </a>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="project-detail-section section">
+      <div className="page-shell">
+        <a className="project-back-link" href="/#projects">
+          <FaArrowLeft aria-hidden="true" /> All projects
+        </a>
+        <div className="project-detail-layout">
+          <div className="project-detail-visual">
             <img
-              className="dialog-image"
-              src={selectedProject.image}
-              alt={`${selectedProject.title} project preview`}
+              src={project.image}
+              alt={`${project.title} project preview`}
+              fetchPriority="high"
             />
-            <div className="dialog-content">
-              <p className="eyebrow">{selectedProject.category}</p>
-              <h2 id="project-dialog-title">{selectedProject.title}</h2>
-              <div className="dialog-block">
-                <h3>Overview</h3>
-                <p>{selectedProject.description}</p>
-              </div>
-              <div className="dialog-block">
-                <h3>Technology stack</h3>
-                <div className="project-tags">
-                  {selectedProject.tech.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="dialog-columns">
-                <div className="dialog-block">
-                  <h3>Challenges</h3>
-                  <ul>
-                    {selectedProject.challenges.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="dialog-block">
-                  <h3>Future plans</h3>
-                  <ul>
-                    {selectedProject.future.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="dialog-actions">
-                {selectedProject.repositories?.map((repository) => (
-                  <a
-                    className="button button-outline"
-                    href={repository.url}
-                    key={repository.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <FaGithub aria-hidden="true" /> {repository.label}
-                  </a>
+            <p>{project.category}</p>
+          </div>
+          <div className="project-detail-content">
+            <p className="eyebrow">Project overview</p>
+            <h1>{project.title}</h1>
+            <p className="project-detail-description">{project.description}</p>
+            <div className="project-detail-block">
+              <h2>Technology stack</h2>
+              <div className="project-tags">
+                {project.tech.map((item) => (
+                  <span key={item}>{item}</span>
                 ))}
-                {selectedProject.github && (
-                  <a
-                    className="button button-outline"
-                    href={selectedProject.github}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <FaGithub aria-hidden="true" /> GitHub repository
-                  </a>
-                )}
-                {!selectedProject.github && !selectedProject.repositories && (
-                  <span className="project-link-note">
-                    Repository link not available
-                  </span>
-                )}
-                {selectedProject.live && (
-                  <a
-                    className="button button-primary"
-                    href={selectedProject.live}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Live project <FaExternalLinkAlt aria-hidden="true" />
-                  </a>
-                )}
-                {!selectedProject.live && (
-                  <span className="project-link-note">
-                    Live demo not available
-                  </span>
-                )}
               </div>
             </div>
-          </section>
+            <div className="project-detail-columns">
+              <div className="project-detail-block">
+                <h2>Challenges</h2>
+                <ul>
+                  {project.challenges.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="project-detail-block">
+                <h2>Improvements & next steps</h2>
+                <ul>
+                  {project.future.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="project-detail-actions">
+              {project.repositories?.map((repository) => (
+                <a
+                  className="button button-outline"
+                  href={repository.url}
+                  key={repository.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaGithub aria-hidden="true" /> {repository.label}
+                </a>
+              ))}
+              {project.github && (
+                <a
+                  className="button button-outline"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaGithub aria-hidden="true" /> GitHub repository
+                </a>
+              )}
+              {!project.github && !project.repositories && (
+                <span className="project-link-note">
+                  Repository link not available
+                </span>
+              )}
+              {project.live ? (
+                <a
+                  className="button button-primary"
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live project <FaExternalLinkAlt aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="project-link-note">Live demo not available</span>
+              )}
+            </div>
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

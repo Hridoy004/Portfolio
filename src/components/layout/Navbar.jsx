@@ -8,24 +8,29 @@ const navLinks = [
   { name: "Projects", href: "#projects" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ homePath = "" }) {
   const [open, setOpen] = useState(false);
+  const getHomeHref = (href) => `${homePath}${href}`;
 
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <a className="brand" href="#home" onClick={() => setOpen(false)}>
+        <a
+          className="brand"
+          href={getHomeHref("#home")}
+          onClick={() => setOpen(false)}
+        >
           <span className="brand-mark">H</span>
           <span>Shahjahan Hridoy</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <a key={link.name} href={link.href}>
+            <a key={link.name} href={getHomeHref(link.href)}>
               {link.name}
             </a>
           ))}
-          <a className="nav-contact" href="#contact">
+          <a className="nav-contact" href={getHomeHref("#contact")}>
             Let&apos;s talk <span aria-hidden="true">↗</span>
           </a>
         </nav>
@@ -48,11 +53,15 @@ export default function Navbar() {
         hidden={!open}
       >
         {navLinks.map((link) => (
-          <a key={link.name} href={link.href} onClick={() => setOpen(false)}>
+          <a
+            key={link.name}
+            href={getHomeHref(link.href)}
+            onClick={() => setOpen(false)}
+          >
             {link.name}
           </a>
         ))}
-        <a href="#contact" onClick={() => setOpen(false)}>
+        <a href={getHomeHref("#contact")} onClick={() => setOpen(false)}>
           Let&apos;s talk <span aria-hidden="true">↗</span>
         </a>
       </nav>

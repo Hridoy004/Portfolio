@@ -1,10 +1,12 @@
 import {
   FaArrowDown,
   FaArrowRight,
+  FaCode,
   FaGithub,
   FaLinkedin,
 } from "react-icons/fa";
 import cv from "../../assets/cv/Shahjahan_Hridoy_Resume.pdf";
+import portrait from "../../assets/img/optimized/my-pic.jpg";
 
 export default function Home() {
   return (
@@ -19,10 +21,10 @@ export default function Home() {
           <h1>
             Shahjahan <span>Hridoy</span>
           </h1>
-          <h2>Full Stack Developer</h2>
+          <h2>Junior Full-Stack Developer</h2>
           <p className="hero-description">
-            I build thoughtful, responsive web experiences and dependable
-            applications with modern JavaScript technologies.
+            I build end-to-end web applications with React, Next.js, Node.js,
+            and PostgreSQL—from polished interfaces to reliable backend systems.
           </p>
           <div className="hero-actions">
             <a
@@ -56,104 +58,28 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div
-          className="hero-visual"
-          role="img"
-          aria-label="A preview of a modern web development workspace"
-        >
-          <div className="visual-glow" aria-hidden="true" />
-          <div className="code-window">
-            <div className="window-chrome">
-              <span className="window-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="window-filename">portfolio.tsx</span>
-              <span className="window-live">
-                <span /> Live
-              </span>
-            </div>
-            <div className="editor-lines" aria-hidden="true">
-              <div>
-                <span className="line-number">01</span>
-                <code>
-                  <span className="code-purple">const</span>{" "}
-                  <span className="code-blue">developer</span> = {"{"}
-                </code>
-              </div>
-              <div>
-                <span className="line-number">02</span>
-                <code>
-                  &nbsp;&nbsp;name:{" "}
-                  <span className="code-green">&quot;Hridoy&quot;</span>,
-                </code>
-              </div>
-              <div>
-                <span className="line-number">03</span>
-                <code>
-                  &nbsp;&nbsp;focus:{" "}
-                  <span className="code-green">&quot;Full stack&quot;</span>,
-                </code>
-              </div>
-              <div>
-                <span className="line-number">04</span>
-                <code>
-                  &nbsp;&nbsp;tools: [
-                  <span className="code-green">&quot;React&quot;</span>,
-                </code>
-              </div>
-              <div>
-                <span className="line-number">05</span>
-                <code>
-                  &nbsp;&nbsp;&nbsp;&nbsp;
-                  <span className="code-green">&quot;Node.js&quot;</span>,{" "}
-                  <span className="code-green">&quot;PostgreSQL&quot;</span>],
-                </code>
-              </div>
-              <div>
-                <span className="line-number">06</span>
-                <code>
-                  &nbsp;&nbsp;openTo: <span className="code-purple">new</span>{" "}
-                  <span className="code-blue">Opportunities</span>()
-                </code>
-              </div>
-              <div>
-                <span className="line-number">07</span>
-                <code>{"}"}</code>
-              </div>
-              <div className="editor-cursor-line">
-                <span className="line-number">08</span>
-                <code>
-                  <span className="code-purple">export default</span>{" "}
-                  <span className="code-blue">developer</span>
-                  <span className="cursor-block" />
-                </code>
-              </div>
-            </div>
-            <div className="window-footer">
-              <span>
-                <i /> All systems operational
-              </span>
-              <span>JavaScript · TypeScript</span>
-            </div>
+        <div className="hero-visual">
+          <div className="hero-photo-glow" aria-hidden="true" />
+          <div className="hero-photo-frame">
+            <img
+              className="hero-portrait"
+              src={portrait}
+              alt="Professional portrait of a junior full-stack developer"
+              width="900"
+              height="900"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
-          <div className="visual-float visual-float-top">
-            <span className="float-icon">✳</span>
+          <div className="hero-floating-card hero-floating-card-stack">
+            <span className="float-icon"><FaCode aria-hidden="true" /></span>
             <span>
-              <strong>Ideas into interfaces</strong>
-              <small>Thoughtful, user-first design</small>
+              <strong>Full-Stack Developer</strong>
+              <small>Frontend · Backend · APIs</small>
             </span>
           </div>
-          <div className="visual-float visual-float-bottom">
-            <span className="float-icon float-icon-blue">⌘</span>
-            <span>
-              <strong>Built to work</strong>
-              <small>Reliable from UI to API</small>
-            </span>
-          </div>
-          <div className="visual-orbit visual-orbit-one" aria-hidden="true" />
-          <div className="visual-orbit visual-orbit-two" aria-hidden="true" />
+          <div className="hero-photo-orbit hero-photo-orbit-one" aria-hidden="true" />
+          <div className="hero-photo-orbit hero-photo-orbit-two" aria-hidden="true" />
         </div>
       </div>
       <a className="scroll-cue" href="#about">
